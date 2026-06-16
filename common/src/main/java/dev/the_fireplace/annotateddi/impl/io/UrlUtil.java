@@ -1,6 +1,9 @@
 package dev.the_fireplace.annotateddi.impl.io;
 
-import java.net.*;
+import java.net.JarURLConnection;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.net.URLConnection;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
@@ -18,16 +21,7 @@ public final class UrlUtil
                 String path = resourceURL.getPath();
 
                 if (path.endsWith(filename)) {
-                    URI uri = new URI(
-                        resourceURL.getProtocol(),
-                        null,
-                        resourceURL.getHost(),
-                        resourceURL.getPort(),
-                        path.substring(0, path.length() - filename.length()),
-                        null,
-                        null
-                    );
-                    codeSourceURL = uri.toURL();
+                    codeSourceURL = new URL(resourceURL.getProtocol(), resourceURL.getHost(), resourceURL.getPort(), path.substring(0, path.length() - filename.length()));
                 } else {
                     throw new Exception("Could not figure out code source for file '" + filename + "' and URL '" + resourceURL + "'!");
                 }
